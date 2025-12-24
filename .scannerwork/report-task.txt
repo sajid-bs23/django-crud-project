@@ -1,0 +1,6 @@
+projectKey=bs23:qms:django-crud-project
+serverUrl=https://sonarqube.brainstation-23.xyz
+serverVersion=25.10.0.114319
+dashboardUrl=https://sonarqube.brainstation-23.xyz/dashboard?id=bs23%3Aqms%3Adjango-crud-project
+ceTaskId=6d2bf587-9d01-4af6-b70d-4a2c7c2bd74f
+ceTaskUrl=https://sonarqube.brainstation-23.xyz/api/ce/task?id=6d2bf587-9d01-4af6-b70d-4a2c7c2bd74f
