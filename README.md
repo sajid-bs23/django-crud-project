@@ -1,6 +1,7 @@
 # Django CRUD Project
 
-A simple RESTful CRUD (Create, Read, Update, Delete) application built with Python, Django, and Pytest. This project provides a complete Book management API with comprehensive test coverage and Docker support.
+A simple RESTful CRUD (Create, Read, Update, Delete) application built with Python, Django, and Pytest. This project
+provides a complete Book management API with comprehensive test coverage and Docker support.
 
 ## Table of Contents
 
@@ -8,8 +9,8 @@ A simple RESTful CRUD (Create, Read, Update, Delete) application built with Pyth
 - [Prerequisites](#prerequisites)
 - [Project Structure](#project-structure)
 - [Getting Started](#getting-started)
-  - [Quick Start with Docker](#quick-start-with-docker)
-  - [Local Development Setup](#local-development-setup)
+    - [Quick Start with Docker](#quick-start-with-docker)
+    - [Local Development Setup](#local-development-setup)
 - [API Endpoints](#api-endpoints)
 - [Running Tests](#running-tests)
 - [Code Coverage](#code-coverage)
@@ -39,10 +40,12 @@ A simple RESTful CRUD (Create, Read, Update, Delete) application built with Pyth
 Before you begin, ensure you have the following installed:
 
 ### For Docker Setup
+
 - **Docker** 20.10+ or higher
 - **Docker Compose** 2.0+ or higher
 
 ### For Local Development
+
 - **Python 3.12** or higher
 - **pip** (Python package manager)
 - **Make** (optional, for using Makefile commands)
@@ -104,6 +107,7 @@ docker-compose up --build
 ```
 
 This will:
+
 - Build the Docker image
 - Install dependencies
 - Run database migrations
@@ -153,11 +157,13 @@ venv\Scripts\activate
 #### 3. Install Dependencies
 
 Using Makefile:
+
 ```bash
 make build
 ```
 
 Or using pip directly:
+
 ```bash
 pip install -r requirements.txt
 ```
@@ -169,6 +175,7 @@ make migrate
 ```
 
 Or:
+
 ```bash
 python manage.py migrate
 ```
@@ -176,11 +183,13 @@ python manage.py migrate
 #### 5. Run the Application
 
 Using Makefile:
+
 ```bash
 make run
 ```
 
 Or using Django directly:
+
 ```bash
 python manage.py runserver
 ```
@@ -196,6 +205,7 @@ All endpoints are prefixed with `/api/books`
 **GET** `/api/books/`
 
 **Response:**
+
 ```json
 {
   "books": [
@@ -216,6 +226,7 @@ All endpoints are prefixed with `/api/books`
 **GET** `/api/books/{id}/`
 
 **Response (200 OK):**
+
 ```json
 {
   "id": 1,
@@ -228,6 +239,7 @@ All endpoints are prefixed with `/api/books`
 ```
 
 **Response (404 Not Found):**
+
 ```json
 {
   "error": "Book not found"
@@ -239,6 +251,7 @@ All endpoints are prefixed with `/api/books`
 **POST** `/api/books/`
 
 **Request Body:**
+
 ```json
 {
   "title": "1984",
@@ -250,6 +263,7 @@ All endpoints are prefixed with `/api/books`
 ```
 
 **Response (201 Created):**
+
 ```json
 {
   "id": 2,
@@ -262,6 +276,7 @@ All endpoints are prefixed with `/api/books`
 ```
 
 **Response (400 Bad Request):**
+
 ```json
 {
   "error": "Book with ISBN 9780451524935 already exists"
@@ -273,6 +288,7 @@ All endpoints are prefixed with `/api/books`
 **PUT** `/api/books/{id}/`
 
 **Request Body:**
+
 ```json
 {
   "title": "1984 (Updated)",
@@ -284,6 +300,7 @@ All endpoints are prefixed with `/api/books`
 ```
 
 **Response (200 OK):**
+
 ```json
 {
   "id": 2,
@@ -296,6 +313,7 @@ All endpoints are prefixed with `/api/books`
 ```
 
 **Response (404 Not Found):**
+
 ```json
 {
   "error": "Book not found"
@@ -307,6 +325,7 @@ All endpoints are prefixed with `/api/books`
 **DELETE** `/api/books/{id}/`
 
 **Response (204 No Content):**
+
 ```json
 {
   "message": "Book deleted successfully"
@@ -318,16 +337,19 @@ All endpoints are prefixed with `/api/books`
 ### Run All Tests
 
 **Using Docker:**
+
 ```bash
 docker-compose run web pytest
 ```
 
 **Using Makefile (Local):**
+
 ```bash
 make test
 ```
 
 **Using Pytest directly:**
+
 ```bash
 pytest
 ```
@@ -355,21 +377,25 @@ pytest --cov=books --cov-report=term-missing
 ### Generate Coverage Report
 
 **Using Docker:**
+
 ```bash
 docker-compose run web pytest --cov=. --cov-report=html --cov-report=xml
 ```
 
 **Using Makefile (Local):**
+
 ```bash
 make coverage
 ```
 
 **Using Pytest directly:**
+
 ```bash
 pytest --cov=. --cov-report=term-missing --cov-report=xml --cov-report=html
 ```
 
 This will generate:
+
 - **XML Report** (SonarQube format): `coverage.xml`
 - **HTML Report**: `htmlcov/index.html`
 - **Terminal Report**: Coverage summary in terminal
@@ -377,6 +403,7 @@ This will generate:
 ### View Coverage Report
 
 Open the HTML report in your browser:
+
 ```bash
 # On Linux/Mac
 open htmlcov/index.html
@@ -388,6 +415,7 @@ start htmlcov/index.html
 ```
 
 The coverage report includes:
+
 - Line coverage
 - Branch coverage
 - Function coverage
@@ -502,6 +530,7 @@ By default, the project uses SQLite (`db.sqlite3`). To use PostgreSQL or MySQL:
 ### Pytest Configuration
 
 Pytest settings are in `pytest.ini` and `conftest.py`:
+
 - Django test settings
 - Test database configuration
 - Coverage settings
